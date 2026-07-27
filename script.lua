@@ -1,33 +1,16 @@
--- 1. On charge la bibliothèque d'interface (Orion)
-local OrionLib = loadstring(game:HttpGet(('https://raw.githubusercontent.com/shlexware/Orion/main/source')))()
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
 
--- 2. On crée la fenêtre principale
-local Window = OrionLib:MakeWindow({Name = "Mon Menu", HidePremium = false, SaveConfig = false, IntroText = "Chargement..."})
-
--- 3. On ajoute un onglet
-local Tab = Window:MakeTab({
-	Name = "Fonctions",
-	Icon = "rbxassetid://4483345998",
-	PremiumOnly = false
+local Window = Rayfield:CreateWindow({
+   Name = "Mon Cheat",
+   LoadingTitle = "Chargement...",
+   LoadingSubtitle = "par Noham",
 })
 
--- 4. On ajoute des éléments dans l'onglet (Boutons, Toggles, etc.)
-Tab:AddButton({
-	Name = "Bouton de test",
-	Callback = function()
-      	print("Le bouton a été cliqué !")
-        -- Ton code s'exécute ici
-  	end    
-})
+local Tab = Window:CreateTab("Fonctions")
 
-Tab:AddToggle({
-	Name = "Option activable",
-	Default = false,
-	Callback = function(Value)
-		print("L'option est sur :", Value)
-        -- Ton code pour activer/désactiver quelque chose ici
-	end    
+Tab:CreateButton({
+   Name = "Bouton Test",
+   Callback = function()
+      print("Ça marche !")
+   end,
 })
-
--- 5. On initialise l'interface
-OrionLib:Init()
